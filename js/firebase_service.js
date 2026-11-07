@@ -4,14 +4,34 @@
 //             customer_script.js (getAllProjects, getExpenses, etc.)
 // ============================================================
 
-const firebaseConfig = {
-  apiKey: "AIzaSyC0Aegsz2H-q1taM35phnj1Hvidk7oBJTY",
-  authDomain: "clsp-system.firebaseapp.com",
-  projectId: "clsp-system",
-  storageBucket: "clsp-system.firebasestorage.app",
-  messagingSenderId: "206604222333",
-  appId: "1:206604222333:web:7710e8f0d1548869e69614"
+// 依網址決定連哪個 Firebase 專案。
+// 正式站只有 GitHub Pages；其他網址（clsp-system-test 測試站、預覽頻道、
+// localhost）一律連測試專案。刻意用「白名單正式站」：判斷失誤時寧可
+// 連到測試庫，也不要讓測試操作寫進朋友們在用的正式帳本。
+const CLSP_PROD_HOST = 'ashero328.github.io';
+const CLSP_IS_PROD = location.hostname === CLSP_PROD_HOST;
+
+const FIREBASE_CONFIGS = {
+  prod: {
+    apiKey: "AIzaSyC0Aegsz2H-q1taM35phnj1Hvidk7oBJTY",
+    authDomain: "clsp-system.firebaseapp.com",
+    projectId: "clsp-system",
+    storageBucket: "clsp-system.firebasestorage.app",
+    messagingSenderId: "206604222333",
+    appId: "1:206604222333:web:7710e8f0d1548869e69614"
+  },
+  test: {
+    apiKey: "AIzaSyBdavs3-aYR2IqT4006nGIN-yVCXVYu7Vo",
+    authDomain: "clsp-system-test.firebaseapp.com",
+    projectId: "clsp-system-test",
+    storageBucket: "clsp-system-test.firebasestorage.app",
+    messagingSenderId: "821983838317",
+    appId: "1:821983838317:web:91e3f6e2f9f04983907f64"
+  }
 };
+
+const firebaseConfig = CLSP_IS_PROD ? FIREBASE_CONFIGS.prod : FIREBASE_CONFIGS.test;
+console.info('[Firebase] project:', firebaseConfig.projectId);
 
 let db = null;
 try {

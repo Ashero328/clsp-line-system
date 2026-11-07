@@ -1,0 +1,68 @@
+rules_version = '2';
+
+// ClearSplit Firestore 安全性規則
+// 適用 clsp-system（正式）與 clsp-system-test（測試），兩邊資料結構相同。
+//
+// 這個 App 沒有登入機制，「知道分享碼 / 專案 ID」就等於有權限。
+// 所以這份規則做的是：
+//   1. 不再有到期日（取代測試模式的 request.time < ... 規則）
+//   2. 禁止列出整個集合 → 外人無法一次撈走所有專案
+//   3. 只開放 App 實際用到的集合與欄位，其他路徑一律拒絕
+//   4. 禁止刪除專案與分享碼
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── 分享碼索引：shareCodes/{code} ─────────────────────────
+    match /shareCodes/{code} {
+      // 只能用完整分享碼查單筆，不能列出全部
+      allow get: if true;
+      allow list: if false;
+
+      // 建立：格式要對、欄位不能多，而且指向的專案必須同時存在
+      // （fsUploadProject 用 batch 一起寫，所以用 existsAfter）
+      allow create: if code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['projectId', 'projectName', 'memberCount', 'createdAt'])
+        && request.resource.data.projectId is string
+        && existsAfter(/databases/$(database)/documents/projects/$(request.resource.data.projectId));
+
+      // 更新：只允許改人數（測試分支的 fsAddProjectMember 會用到）
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberCount'])
+        && request.resource.data.memberCount is int;
+
+      allow delete: if false;
+    }
+
+    // ── 專案：projects/{pid} ─────────────────────────────────
+    match /projects/{pid} {
+      allow get: if true;
+      allow list: if false;
+
+      // 文件內的 id 必須等於文件 ID，避免寫錯位置
+      allow create, update: if request.resource.data.id == pid;
+
+      allow delete: if false;
+
+      // 帳目：projects/{pid}/expenses/{eid}
+      match /expenses/{eid} {
+        // 已知專案 ID 才能讀，可列出該專案底下的帳目
+        allow read: if true;
+        allow create, update: if request.resource.data.id == eid
+          && request.resource.data.projectId == pid;
+        allow delete: if true;
+      }
+
+      // 銷帳狀態：projects/{pid}/settled/{sid}
+      match /settled/{sid} {
+        allow read: if true;
+        // 新版寫 {key, settled}；舊版（54449e4 之前）只寫 {key} 並用刪除代表取消銷帳，
+        // 手機上可能還有舊版快取，所以 settled 欄位可省略、也允許刪除
+        allow create, update: if request.resource.data.keys().hasOnly(['key', 'settled'])
+          && request.resource.data.key is string
+          && (!('settled' in request.resource.data) || request.resource.data.settled is bool);
+        allow delete: if true;
+      }
+    }
+
+    // 其他所有路徑：沒有 match 到就是拒絕
+  }
+}
