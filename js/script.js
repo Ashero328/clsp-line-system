@@ -42,9 +42,15 @@ const AppState = {
 };
 
 // ── Block 4: Navigation ─────────────────────────────────────
+// Screens that belong to the open project. Moving between them keeps the
+// Firestore listeners alive; the back buttons only call showScreen and never
+// re-subscribe, so dropping the listener on the expense form or settings
+// screen left this device deaf to other devices' edits.
+const PROJECT_SCREENS = ['screen-project-detail', 'screen-settlement', 'screen-expense-form', 'screen-settings'];
+
 function showScreen(id) {
-  // Unsubscribe Firestore listener when leaving project detail
-  if (id !== 'screen-project-detail' && id !== 'screen-settlement' && AppState.currentProjectId) {
+  // Unsubscribe Firestore listener only when leaving the project
+  if (!PROJECT_SCREENS.includes(id) && AppState.currentProjectId) {
     if (typeof fsUnsubscribeProject === 'function') fsUnsubscribeProject(AppState.currentProjectId);
   }
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -228,7 +234,11 @@ function renderProjectDetail(pid) {
   if (project.shareCode && typeof fsSubscribeProject === 'function' && typeof db !== 'undefined' && db
       && !(typeof fsIsSubscribed === 'function' && fsIsSubscribed(pid))) {
     fsSubscribeProject(pid,
-      () => renderProjectDetail(pid),
+      // Another device changed an expense — refresh detail and, if open, the settlement screen
+      () => {
+        renderProjectDetail(pid);
+        if (document.getElementById('screen-settlement').classList.contains('active')) renderSettlement(pid);
+      },
       () => { if (document.getElementById('screen-settlement').classList.contains('active')) renderSettlement(pid); },
       // Project doc changed (e.g. a member was added on another device) —
       // re-render detail and, if open, the settlement screen so the split

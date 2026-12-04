@@ -253,15 +253,25 @@ function fsSubscribeProject(pid, onExpenses, onSettled, onProject) {
       if (typeof onProject === 'function') onProject(merged);
     }, err => console.warn('[Firebase] project listener error:', err));
 
+  // Expenses and settled overwrite the whole local copy, so only trust snapshots
+  // the server has confirmed. A cache-only snapshot can hold just this device's
+  // pending writes (the memory cache drops documents once a listener goes away),
+  // and applying it would briefly wipe every other expense from this device.
+  // includeMetadataChanges makes the cache → server hand-off fire even when no
+  // document changed, so skipping the cache snapshot never loses the update.
   const u1 = db.collection('projects').doc(pid).collection('expenses')
-    .onSnapshot(snap => {
+    .onSnapshot({ includeMetadataChanges: true }, snap => {
+      if (snap.metadata.fromCache) return;
       const expenses = snap.docs.map(d => d.data());
       localStorage.setItem('clsp_expenses_' + pid, JSON.stringify(expenses));
       onExpenses(expenses);
     }, err => console.warn('[Firebase] expenses listener error:', err));
 
   const u2 = db.collection('projects').doc(pid).collection('settled')
-    .onSnapshot(snap => {
+    .onSnapshot({ includeMetadataChanges: true }, snap => {
+      // Same reason as expenses; here a partial cache snapshot would also make
+      // the backfill below re-upload keys another device has since un-settled.
+      if (snap.metadata.fromCache) return;
       const docKeys = new Set(snap.docs.map(d => d.data().key).filter(Boolean));
       const keySet  = new Set(snap.docs.filter(d => d.data().settled !== false)
                                         .map(d => d.data().key).filter(Boolean));
