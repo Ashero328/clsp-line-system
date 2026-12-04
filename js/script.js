@@ -1593,6 +1593,14 @@ function bindAllEvents() {
         ? Array.from(document.querySelectorAll('.split-member-chip.payer-selected')).map(c => c.dataset.mid)
         : [];
     if (splitType === 'include' && splitMembers.length === 0) { alert('請選擇分攤成員'); return; }
+    const pid = AppState.currentProjectId;
+    if (splitType === 'except') {
+      const members = getAllProjects().find(p => p.id === pid)?.members || [];
+      if (getParticipants({ splitType, splitMembers }, members).length === 0) {
+        alert('請至少保留一位分攤人');
+        return;
+      }
+    }
 
     const payerInputs = multiOn ? readMultiPayerInputs() : [];
     if (multiOn) {
@@ -1603,7 +1611,6 @@ function bindAllEvents() {
       }
     }
 
-    const pid        = AppState.currentProjectId;
     const settings   = getProjectSettings(pid);
     const base       = settings.baseCurrency || 'TWD';
     const currency   = document.getElementById('input-expense-currency')?.value || base;
