@@ -353,7 +353,9 @@ function tierDecorateHome() {
     title.replaceWith(row);
     title.classList.add('min-w-0');
     row.append(title);
-    row.insertAdjacentHTML('beforeend', `<span class="tier-tag font-label" data-tier="silver">已開通</span>`);
+    // Shows the code only (no tag = free ledger); screen readers get the words
+    row.insertAdjacentHTML('beforeend',
+      `<span class="tier-tag font-label" data-tier="silver"><span aria-hidden="true">${TIER_META.silver.short}</span><span class="sr-only">已用一般卡開通</span></span>`);
   });
 }
 
