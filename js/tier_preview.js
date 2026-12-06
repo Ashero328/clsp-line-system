@@ -70,7 +70,7 @@ function tierCardHTML(tier) {
     endLabel = '有效期限';
     endValue = tierFmtDate(tierGoldDates().expiry);
   } else if (tier === 'black') {
-    sub = '黑卡 VVIP・親友限定';
+    sub = '黑卡 VVIP';
     endLabel = '期限';
     endValue = '無期限';
   } else {
@@ -115,7 +115,6 @@ function tierBenefits(tier) {
     return [
       ['auto_awesome', '你加入的帳本自動開通', '沒有期限，全團都能用進階功能。'],
       ['science', '新功能搶先體驗', '新功能會先開放給黑卡，第一次使用會有教學。'],
-      ['favorite', '親友限定', '只送不賣，由 ClearSplit 親自邀請。'],
     ];
   }
   return [
@@ -138,7 +137,7 @@ function renderMeScreen() {
     const { expiry, daysLeft } = tierGoldDates();
     hint = `還有 ${daysLeft} 天到期（${tierFmtDate(expiry)}）`;
   } else if (tier === 'black') {
-    hint = '親友限定・沒有期限';
+    hint = '沒有期限';
   }
   document.getElementById('me-tier-hint').textContent = hint;
 
@@ -204,7 +203,7 @@ function openTierCompare() {
     ['free',   '免費版', 'NT$0',      '分帳、結算、退款、匯出 Excel 明細。'],
     ['silver', '一般卡', 'NT$29／本',  '開通一本帳本，全團都能用進階功能。適合一個月只出遊一兩次。'],
     ['gold',   '金卡',   'NT$69／30 天', '30 天內你加入的帳本都自動開通。單次付款，不會自動續約。'],
-    ['black',  '黑卡',   '只送不賣',   '你加入的帳本都自動開通，沒有期限，還能搶先體驗新功能。親友限定。'],
+    ['black',  '黑卡',   '尚未開放',   '你加入的帳本都自動開通，沒有期限，還能搶先體驗新功能。'],
   ];
   const features = [
     ['summarize', '旅行報表（含結算摘要）'],

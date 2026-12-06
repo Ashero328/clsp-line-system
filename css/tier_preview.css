@@ -28,10 +28,15 @@
 }
 [data-tier="black"] {
   --metal: linear-gradient(125deg, #050506 0%, #1f1f23 25%, #3a3a40 38%, #141417 52%, #2b2b30 70%, #08080a 100%);
-  --ring:  conic-gradient(from 200deg, #050506, #5a5a62, #141417, #8a8a92, #050506);
+  /* Polished black metal: deep black with two sharp platinum glints,
+     so it reads as luxury rather than a grey loading spinner */
+  --ring:  conic-gradient(from 135deg,
+             #0b0b0d 0deg, #1c1c20 40deg, #6e7076 70deg, #f4f5f7 88deg, #6e7076 106deg,
+             #1c1c20 140deg, #0b0b0d 180deg, #1c1c20 220deg, #55575d 250deg, #d9dbdf 266deg,
+             #55575d 282deg, #1c1c20 320deg, #0b0b0d 360deg);
   --ink:      #f1f1f3;
   --ink-soft: #c9c9cf;
-  --badge-bg: linear-gradient(135deg, #050506, #3a3a40);
+  --badge-bg: radial-gradient(circle at 30% 28%, #45464c 0%, #111114 62%, #050506 100%);
 }
 
 /* ── Avatar with tier ring ───────────────────────────────── */
@@ -76,6 +81,15 @@
   font-variation-settings: 'FILL' 1, 'wght' 600;
 }
 .tier-avatar[data-tier="free"] .tier-avatar-badge { display: none; }
+
+/* Black tier: depth plus a platinum edge on ring and badge */
+.tier-avatar[data-tier="black"] {
+  box-shadow: 0 3px 8px rgba(5, 5, 6, 0.30), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.tier-avatar[data-tier="black"] .tier-avatar-badge {
+  box-shadow: inset 0 0 0 1px rgba(230, 232, 236, 0.35), 0 1px 3px rgba(5, 5, 6, 0.35);
+}
+.tier-avatar[data-tier="black"] .tier-avatar-badge .material-symbols-outlined { color: #e9ebee; }
 
 .tier-avatar.is-large { width: 76px; height: 76px; padding: 4px; cursor: default; }
 .tier-avatar.is-large:active { transform: none; }
