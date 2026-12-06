@@ -53,11 +53,90 @@ function tierMini(tier, xs) {
   return `<span class="tier-mini${xs ? ' is-xs' : ''}" data-tier="${tier}" aria-hidden="true"></span>`;
 }
 
+// Emblems are drawn as SVG so a light band can sweep across the shape itself.
+// Each copy needs its own gradient/clip ids, hence the running counter.
+let tierSvgSeq = 0;
+
+function tierShineDefs(id) {
+  return `
+    <linearGradient id="${id}-shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>`;
+}
+function tierShineRect(id) {
+  return `<rect class="tier-shine" x="-1.5" y="-4" width="4.5" height="32" fill="url(#${id}-shine)"/>`;
+}
+
+// Black: a faceted black diamond with platinum light on the crown
+function tierDiamondSVG(id) {
+  const outline = 'M6 3h12l4 5.5L12 21.5 2 8.5z';
+  return `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <defs>${tierShineDefs(id)}<clipPath id="${id}-clip"><path d="${outline}"/></clipPath></defs>
+      <g clip-path="url(#${id}-clip)">
+        <path d="M6 3L2 8.5h7z" fill="#2c2d33"/>
+        <path d="M6 3h6L9 8.5z" fill="#62656c"/>
+        <path d="M12 3l3 5.5H9z" fill="#d3d6db"/>
+        <path d="M12 3h6l-3 5.5z" fill="#83868d"/>
+        <path d="M18 3l4 5.5h-7z" fill="#3b3c42"/>
+        <path d="M2 8.5h7l3 13z" fill="#16171a"/>
+        <path d="M9 8.5h6l-3 13z" fill="#4d4f56"/>
+        <path d="M15 8.5h7l-10 13z" fill="#0b0b0d"/>
+        ${tierShineRect(id)}
+      </g>
+      <path d="M2 8.5h20M6 3l3 5.5L12 3l3 5.5L18 3M9 8.5l3 13 3-13" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="0.5" stroke-linejoin="round"/>
+      <path d="${outline}" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="0.8" stroke-linejoin="round"/>
+    </svg>`;
+}
+
+// Gold: a medal with a bronze ribbon and an engraved star
+function tierMedalSVG(id) {
+  const strapL = 'M6 1.5h4.5L13 9H8.5z';
+  const strapR = 'M13.5 1.5H18L15.5 9H11z';
+  const star = 'M12 12l.74 1.99 2.11.08-1.66 1.32.57 2.04L12 16.25l-1.76 1.18.57-2.04-1.66-1.32 2.11-.08z';
+  return `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        ${tierShineDefs(id)}
+        <linearGradient id="${id}-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8a6526"/>
+          <stop offset="0.35" stop-color="#f6dd9b"/>
+          <stop offset="0.6" stop-color="#c89a46"/>
+          <stop offset="0.8" stop-color="#fbe7b0"/>
+          <stop offset="1" stop-color="#a57a30"/>
+        </linearGradient>
+        <clipPath id="${id}-clip">
+          <path d="${strapL}"/><path d="${strapR}"/><circle cx="12" cy="15" r="6.5"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#${id}-clip)">
+        <path d="${strapL}" fill="#7a5520"/>
+        <path d="${strapR}" fill="#a3772f"/>
+        <circle cx="12" cy="15" r="6.5" fill="url(#${id}-gold)"/>
+        <circle cx="12" cy="15" r="4.9" fill="none" stroke="rgba(92,62,16,0.45)" stroke-width="0.8"/>
+        <path d="${star}" fill="#6b4a14"/>
+        ${tierShineRect(id)}
+      </g>
+      <circle cx="12" cy="15" r="6.2" fill="none" stroke="rgba(255,246,214,0.75)" stroke-width="0.6"/>
+    </svg>`;
+}
+
+function tierBadgeSVG(tier) {
+  const id = `tier-svg-${++tierSvgSeq}`;
+  if (tier === 'black') return tierDiamondSVG(id);
+  if (tier === 'gold')  return tierMedalSVG(id);
+  return '';
+}
+
 function tierApplyAvatar(el, tier) {
   if (!el) return;
+  const changed = el.dataset.tier !== tier;
   el.dataset.tier = tier;
-  const badgeIcon = el.querySelector('.tier-avatar-badge .material-symbols-outlined');
-  if (badgeIcon) badgeIcon.textContent = TIER_META[tier].icon;
+  const badge = el.querySelector('.tier-avatar-badge');
+  // Redraw only when the tier changes (or the slot is empty) so the sweep keeps its rhythm
+  if (badge && (changed || !badge.firstElementChild)) badge.innerHTML = tierBadgeSVG(tier);
   const prefix = el.tagName === 'BUTTON' ? '我的' : '頭像';
   el.setAttribute('aria-label', `${prefix}（${TIER_META[tier].member}）`);
 }

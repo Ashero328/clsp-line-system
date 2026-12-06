@@ -10,21 +10,18 @@
   --ring:  transparent;
   --ink:      #2d3335;
   --ink-soft: #5a6062;
-  --badge-bg: #E2E5E7;
 }
 [data-tier="silver"] {
   --metal: linear-gradient(125deg, #8d939a 0%, #d5d9de 18%, #ffffff 32%, #aab0b7 48%, #eef1f4 64%, #9399a0 82%, #d9dde2 100%);
   --ring:  conic-gradient(from 200deg, #8d939a, #ffffff, #aab0b7, #eef1f4, #8d939a);
   --ink:      #23282a;
   --ink-soft: #3f4547;
-  --badge-bg: linear-gradient(135deg, #aab0b7, #eef1f4);
 }
 [data-tier="gold"] {
   --metal: linear-gradient(125deg, #8a6526 0%, #d9b162 18%, #fbe7b0 32%, #c89a46 48%, #f0d48e 64%, #a57a30 82%, #e2c27a 100%);
   --ring:  conic-gradient(from 200deg, #8a6526, #fbe7b0, #c89a46, #f0d48e, #8a6526);
   --ink:      #3f2e0d;
   --ink-soft: #5b4416;
-  --badge-bg: linear-gradient(135deg, #c89a46, #fbe7b0);
 }
 [data-tier="black"] {
   --metal: linear-gradient(125deg, #050506 0%, #1f1f23 25%, #3a3a40 38%, #141417 52%, #2b2b30 70%, #08080a 100%);
@@ -36,7 +33,6 @@
              #55575d 282deg, #1c1c20 320deg, #0b0b0d 360deg);
   --ink:      #f1f1f3;
   --ink-soft: #c9c9cf;
-  --badge-bg: radial-gradient(circle at 30% 28%, #45464c 0%, #111114 62%, #050506 100%);
 }
 
 /* ── Avatar with tier ring ───────────────────────────────── */
@@ -65,37 +61,40 @@
 .tier-avatar[data-tier="free"] { padding: 3px; }
 .tier-avatar[data-tier="free"] .tier-avatar-inner { box-shadow: var(--nm-raised-sm); }
 
-/* Small badge so the tier never relies on ring colour alone */
+/* Tier emblem beside the avatar: a bare SVG icon (no frame), so the tier
+   never relies on ring colour alone. A light band sweeps across it. */
 .tier-avatar-badge {
   position: absolute;
-  right: -3px; bottom: -3px;
-  width: 19px; height: 19px;
-  border-radius: 9999px;
-  background: var(--badge-bg);
-  border: 2px solid var(--clr-surface);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--ink);
+  right: -6px; bottom: -5px;
+  width: 21px; height: 21px;
+  pointer-events: none;
+  /* white halo keeps the icon readable where it overlaps the ring */
+  filter: drop-shadow(0 0 0.6px #fff) drop-shadow(0 0 0.6px #fff) drop-shadow(0 1.5px 1.5px rgba(5, 5, 6, 0.35));
 }
-.tier-avatar-badge .material-symbols-outlined {
-  font-size: 11px;
-  font-variation-settings: 'FILL' 1, 'wght' 600;
-}
+.tier-avatar-badge svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .tier-avatar[data-tier="free"] .tier-avatar-badge { display: none; }
 
-/* Black tier: depth plus a platinum edge on ring and badge */
+.tier-shine {
+  transform: translateX(-16px) skewX(-20deg);
+  animation: tier-badge-shine 4.2s ease-in-out 0.4s infinite;
+}
+@keyframes tier-badge-shine {
+  0%        { transform: translateX(-16px) skewX(-20deg); }
+  22%, 100% { transform: translateX(34px) skewX(-20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tier-shine { animation: none; opacity: 0; }
+}
+
+/* Black tier: depth plus a platinum edge on the ring */
 .tier-avatar[data-tier="black"] {
   box-shadow: 0 3px 8px rgba(5, 5, 6, 0.30), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
-.tier-avatar[data-tier="black"] .tier-avatar-badge {
-  box-shadow: inset 0 0 0 1px rgba(230, 232, 236, 0.35), 0 1px 3px rgba(5, 5, 6, 0.35);
-}
-.tier-avatar[data-tier="black"] .tier-avatar-badge .material-symbols-outlined { color: #e9ebee; }
 
 .tier-avatar.is-large { width: 76px; height: 76px; padding: 4px; cursor: default; }
 .tier-avatar.is-large:active { transform: none; }
 .tier-avatar.is-large .tier-avatar-inner { border-width: 3px; }
-.tier-avatar.is-large .tier-avatar-badge { width: 26px; height: 26px; right: -2px; bottom: -2px; }
-.tier-avatar.is-large .tier-avatar-badge .material-symbols-outlined { font-size: 15px; }
+.tier-avatar.is-large .tier-avatar-badge { width: 32px; height: 32px; right: -7px; bottom: -6px; }
 
 /* ── Big metal card ──────────────────────────────────────── */
 .tier-card {
