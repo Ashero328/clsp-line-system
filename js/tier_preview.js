@@ -140,7 +140,7 @@ function tierApplyAvatar(el, tier) {
   const badge = el.querySelector('.tier-avatar-badge');
   // Redraw only when the tier changes (or the slot is empty) so the sweep keeps its rhythm
   if (badge && (changed || !badge.firstElementChild)) badge.innerHTML = tierBadgeSVG(tier);
-  const prefix = el.tagName === 'BUTTON' ? '我的' : '頭像';
+  const prefix = el.tagName === 'BUTTON' ? '會員中心' : '頭像';
   el.setAttribute('aria-label', `${prefix}（${TIER_META[tier].member}）`);
 }
 
@@ -206,7 +206,7 @@ function tierBenefits(tier) {
   ];
 }
 
-// ── 我的 page ───────────────────────────────────────────────
+// ── 會員中心 page ───────────────────────────────────────────────
 function renderMeScreen() {
   const state = tierLoad();
   const tier  = state.tier;

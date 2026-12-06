@@ -142,7 +142,7 @@
 .tier-card[data-tier="free"]::after { display: none; }
 @keyframes tier-sheen { to { transform: translateX(70%); } }
 
-/* Entering 我的: the card swings in with a slight left-right 3D turn */
+/* Entering 會員中心: the card swings in with a slight left-right 3D turn */
 .tier-card-stage { perspective: 900px; }
 .tier-card.is-entering {
   transform-origin: 50% 50%;
@@ -248,7 +248,7 @@
 .tier-mini.is-xs { width: 20px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
 .tier-mini[data-tier="free"] { box-shadow: var(--nm-raised-sm); color: var(--clr-primary); text-shadow: none; }
 
-/* ── Profile block on 我的 page ──────────────────────────── */
+/* ── Profile block on 會員中心 page ──────────────────────────── */
 .tier-profile-name  { font-size: var(--fs-2xl); font-weight: 800; color: var(--clr-on-surface); }
 .tier-profile-chip {
   display: inline-flex; align-items: center; gap: 6px;
