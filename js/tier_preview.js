@@ -69,27 +69,25 @@ function tierShineRect(id) {
   return `<rect class="tier-shine" x="-1.5" y="-4" width="4.5" height="32" fill="url(#${id}-shine)"/>`;
 }
 
-// Black: a white diamond with a touch of ice blue, set against the black ring.
-// White facets hide a white light band, so a small sparkle twinkles with each sweep.
+// Black: a faceted black diamond with platinum light on the crown
 function tierDiamondSVG(id) {
   const outline = 'M6 3h12l4 5.5L12 21.5 2 8.5z';
   return `
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <defs>${tierShineDefs(id)}<clipPath id="${id}-clip"><path d="${outline}"/></clipPath></defs>
       <g clip-path="url(#${id}-clip)">
-        <path d="M6 3L2 8.5h7z" fill="#d2e9ff"/>
-        <path d="M6 3h6L9 8.5z" fill="#f5fbff"/>
-        <path d="M12 3l3 5.5H9z" fill="#ffffff"/>
-        <path d="M12 3h6l-3 5.5z" fill="#e2f1ff"/>
-        <path d="M18 3l4 5.5h-7z" fill="#b6dafb"/>
-        <path d="M2 8.5h7l3 13z" fill="#c0e0ff"/>
-        <path d="M9 8.5h6l-3 13z" fill="#edf7ff"/>
-        <path d="M15 8.5h7l-10 13z" fill="#8fc2ee"/>
+        <path d="M6 3L2 8.5h7z" fill="#2c2d33"/>
+        <path d="M6 3h6L9 8.5z" fill="#62656c"/>
+        <path d="M12 3l3 5.5H9z" fill="#d3d6db"/>
+        <path d="M12 3h6l-3 5.5z" fill="#83868d"/>
+        <path d="M18 3l4 5.5h-7z" fill="#3b3c42"/>
+        <path d="M2 8.5h7l3 13z" fill="#16171a"/>
+        <path d="M9 8.5h6l-3 13z" fill="#4d4f56"/>
+        <path d="M15 8.5h7l-10 13z" fill="#0b0b0d"/>
         ${tierShineRect(id)}
       </g>
-      <path d="M2 8.5h20M6 3l3 5.5L12 3l3 5.5L18 3M9 8.5l3 13 3-13" fill="none" stroke="rgba(96,150,198,0.55)" stroke-width="0.5" stroke-linejoin="round"/>
-      <path d="${outline}" fill="none" stroke="#6c9cc6" stroke-width="0.8" stroke-linejoin="round"/>
-      <path class="tier-sparkle" d="M19.6 0.6l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z" fill="#ffffff" stroke="#7db6e8" stroke-width="0.35" stroke-linejoin="round"/>
+      <path d="M2 8.5h20M6 3l3 5.5L12 3l3 5.5L18 3M9 8.5l3 13 3-13" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="0.5" stroke-linejoin="round"/>
+      <path d="${outline}" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="0.8" stroke-linejoin="round"/>
     </svg>`;
 }
 

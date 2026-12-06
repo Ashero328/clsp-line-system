@@ -82,22 +82,8 @@
   0%        { transform: translateX(-16px) skewX(-20deg); }
   22%, 100% { transform: translateX(34px) skewX(-20deg); }
 }
-/* Diamond sparkle: twinkles as the band reaches the top-right corner */
-.tier-sparkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0);
-  opacity: 0;
-  animation: tier-badge-sparkle 4.2s ease-out 0.4s infinite;
-}
-@keyframes tier-badge-sparkle {
-  0%, 11%   { transform: scale(0) rotate(0deg);    opacity: 0; }
-  17%       { transform: scale(1.5) rotate(45deg); opacity: 1; }
-  27%, 100% { transform: scale(0) rotate(90deg);   opacity: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .tier-shine,
-  .tier-sparkle { animation: none; opacity: 0; }
+  .tier-shine { animation: none; opacity: 0; }
 }
 
 /* Black tier: depth plus a platinum edge on the ring */
