@@ -1,0 +1,332 @@
+/* ============================================================
+   tier_preview.css — 會員等級視覺稿（假資料）
+   Metal looks are pure CSS so they stay sharp at any size and
+   cost no image downloads. One tier = one set of variables.
+   ============================================================ */
+
+/* ── Tier tokens ─────────────────────────────────────────── */
+[data-tier="free"] {
+  --metal: linear-gradient(145deg, #F3F6F7 0%, #E2E5E7 100%);
+  --ring:  transparent;
+  --ink:      #2d3335;
+  --ink-soft: #5a6062;
+  --badge-bg: #E2E5E7;
+}
+[data-tier="silver"] {
+  --metal: linear-gradient(125deg, #8d939a 0%, #d5d9de 18%, #ffffff 32%, #aab0b7 48%, #eef1f4 64%, #9399a0 82%, #d9dde2 100%);
+  --ring:  conic-gradient(from 200deg, #8d939a, #ffffff, #aab0b7, #eef1f4, #8d939a);
+  --ink:      #23282a;
+  --ink-soft: #3f4547;
+  --badge-bg: linear-gradient(135deg, #aab0b7, #eef1f4);
+}
+[data-tier="gold"] {
+  --metal: linear-gradient(125deg, #8a6526 0%, #d9b162 18%, #fbe7b0 32%, #c89a46 48%, #f0d48e 64%, #a57a30 82%, #e2c27a 100%);
+  --ring:  conic-gradient(from 200deg, #8a6526, #fbe7b0, #c89a46, #f0d48e, #8a6526);
+  --ink:      #3f2e0d;
+  --ink-soft: #5b4416;
+  --badge-bg: linear-gradient(135deg, #c89a46, #fbe7b0);
+}
+[data-tier="black"] {
+  --metal: linear-gradient(125deg, #050506 0%, #1f1f23 25%, #3a3a40 38%, #141417 52%, #2b2b30 70%, #08080a 100%);
+  --ring:  conic-gradient(from 200deg, #050506, #5a5a62, #141417, #8a8a92, #050506);
+  --ink:      #f1f1f3;
+  --ink-soft: #c9c9cf;
+  --badge-bg: linear-gradient(135deg, #050506, #3a3a40);
+}
+
+/* ── Avatar with tier ring ───────────────────────────────── */
+.tier-avatar {
+  position: relative;
+  width: 46px; height: 46px;
+  border-radius: 9999px;
+  padding: 3px;
+  background: var(--ring);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform var(--tr-fast);
+}
+.tier-avatar:active { transform: scale(0.94); }
+.tier-avatar:focus-visible { outline: 3px solid var(--clr-primary); outline-offset: 3px; }
+.tier-avatar-inner {
+  width: 100%; height: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--clr-surface);
+}
+.tier-avatar:not([data-tier="free"]) .tier-avatar-inner {
+  border: 2px solid var(--clr-surface);   /* white gap between ring and photo */
+}
+.tier-avatar[data-tier="free"] { padding: 3px; }
+.tier-avatar[data-tier="free"] .tier-avatar-inner { box-shadow: var(--nm-raised-sm); }
+
+/* Small badge so the tier never relies on ring colour alone */
+.tier-avatar-badge {
+  position: absolute;
+  right: -3px; bottom: -3px;
+  width: 19px; height: 19px;
+  border-radius: 9999px;
+  background: var(--badge-bg);
+  border: 2px solid var(--clr-surface);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+}
+.tier-avatar-badge .material-symbols-outlined {
+  font-size: 11px;
+  font-variation-settings: 'FILL' 1, 'wght' 600;
+}
+.tier-avatar[data-tier="free"] .tier-avatar-badge { display: none; }
+
+.tier-avatar.is-large { width: 76px; height: 76px; padding: 4px; cursor: default; }
+.tier-avatar.is-large:active { transform: none; }
+.tier-avatar.is-large .tier-avatar-inner { border-width: 3px; }
+.tier-avatar.is-large .tier-avatar-badge { width: 26px; height: 26px; right: -2px; bottom: -2px; }
+.tier-avatar.is-large .tier-avatar-badge .material-symbols-outlined { font-size: 15px; }
+
+/* ── Big metal card ──────────────────────────────────────── */
+.tier-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.586;           /* ISO/IEC 7810 ID-1, a real bank card */
+  border-radius: 18px;
+  padding: 18px 20px 16px;
+  overflow: hidden;
+  background: var(--metal);
+  color: var(--ink);
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow:
+    0 22px 34px -16px rgba(20, 20, 24, 0.55),
+    0 2px 6px rgba(20, 20, 24, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+.tier-card[data-tier="free"] {
+  box-shadow: var(--nm-raised-lg), inset 0 0 0 1px rgba(45, 51, 53, 0.06);
+}
+/* Brushed-metal grain */
+.tier-card::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(90deg,
+    rgba(255, 255, 255, 0.045) 0 1px,
+    rgba(0, 0, 0, 0.025) 1px 2px,
+    transparent 2px 4px);
+  pointer-events: none;
+}
+.tier-card[data-tier="free"]::before { display: none; }
+/* One light sweep when the card appears */
+.tier-card::after {
+  content: '';
+  position: absolute; inset: -20% -60%; z-index: 1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 48%, transparent 58%);
+  transform: translateX(-70%);
+  pointer-events: none;
+}
+.tier-card.is-shining::after { animation: tier-sheen 1.4s cubic-bezier(.2, .7, .2, 1) 0.15s 1 forwards; }
+.tier-card[data-tier="black"]::after { background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.18) 48%, transparent 56%); }
+.tier-card[data-tier="free"]::after { display: none; }
+@keyframes tier-sheen { to { transform: translateX(70%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tier-card.is-shining::after { animation: none; }
+}
+
+.tier-card-top    { display: flex; justify-content: space-between; align-items: flex-start; }
+.tier-card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.tier-card-brand {
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tier-card-name {
+  margin-top: 2px;
+  font-size: 26px; font-weight: 800;
+  letter-spacing: 0.28em;
+  line-height: 1.1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45), 0 -1px 0 rgba(0, 0, 0, 0.18);  /* stamped */
+}
+.tier-card[data-tier="black"] .tier-card-name {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7), 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+.tier-card-sub {
+  margin-top: 4px;
+  font-size: 13px; font-weight: 700;
+  color: var(--ink-soft);
+}
+.tier-card-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+.tier-card-value { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; }
+.tier-card-value.is-num { font-variant-numeric: tabular-nums; }
+
+/* Round seal, echoing the embossed medallion of the reference card */
+.tier-seal {
+  width: 46px; height: 46px;
+  border-radius: 9999px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--metal);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.35),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.10),
+    inset 0 0 0 6px rgba(255, 255, 255, 0.22),
+    0 2px 4px rgba(0, 0, 0, 0.20);
+  color: var(--ink);
+}
+.tier-seal .material-symbols-outlined { font-size: 22px; font-variation-settings: 'FILL' 1, 'wght' 500; }
+.tier-card[data-tier="free"] .tier-seal {
+  background: var(--clr-surface); box-shadow: var(--nm-raised-sm); color: var(--clr-primary);
+}
+
+/* EMV chip */
+.tier-chip {
+  width: 38px; height: 28px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.22) 32% 34%, transparent 34% 66%, rgba(0, 0, 0, 0.22) 66% 68%, transparent 68%),
+    linear-gradient(0deg, transparent 46%, rgba(0, 0, 0, 0.22) 46% 54%, transparent 54%),
+    linear-gradient(135deg, #b88a3b, #f6dd9b 45%, #c69a4a);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.tier-card[data-tier="silver"] .tier-chip,
+.tier-card[data-tier="black"]  .tier-chip {
+  background:
+    linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.25) 32% 34%, transparent 34% 66%, rgba(0, 0, 0, 0.25) 66% 68%, transparent 68%),
+    linear-gradient(0deg, transparent 46%, rgba(0, 0, 0, 0.25) 46% 54%, transparent 54%),
+    linear-gradient(135deg, #9aa0a6, #f3f5f7 45%, #a9afb5);
+}
+.tier-card[data-tier="free"] .tier-chip { display: none; }
+
+/* ── Mini card swatch (lists, pills, compare sheet) ──────── */
+.tier-mini {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 44px;
+  aspect-ratio: 1.586;
+  border-radius: 6px;
+  background: var(--metal);
+  box-shadow: 0 3px 6px -2px rgba(20, 20, 24, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.tier-mini.is-xs { width: 20px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.tier-mini[data-tier="free"] { box-shadow: var(--nm-raised-sm); }
+
+/* ── Profile block on 我的 page ──────────────────────────── */
+.tier-profile-name  { font-size: var(--fs-2xl); font-weight: 800; color: var(--clr-on-surface); }
+.tier-profile-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 6px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 9999px;
+  font-size: var(--fs-sm); font-weight: 800;
+  background: var(--clr-surface-low);
+  color: var(--clr-on-surface);
+}
+.tier-profile-hint { font-size: var(--fs-base); color: var(--clr-on-surface-var); margin-top: 6px; line-height: 1.5; }
+
+/* ── Benefit list ────────────────────────────────────────── */
+.tier-benefits { display: flex; flex-direction: column; gap: 12px; }
+.tier-benefit  { display: flex; gap: 12px; align-items: flex-start; }
+.tier-benefit-icon {
+  width: 32px; height: 32px; flex-shrink: 0;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--clr-surface); box-shadow: var(--nm-raised-sm);
+  color: var(--clr-primary);
+}
+.tier-benefit-icon .material-symbols-outlined { font-size: 18px; }
+.tier-benefit-title { font-size: var(--fs-md); font-weight: 800; color: var(--clr-on-surface); }
+.tier-benefit-desc  { font-size: var(--fs-base); color: var(--clr-on-surface-var); margin-top: 2px; line-height: 1.5; }
+
+/* ── Rows: 我的一般卡 / settings status ───────────────────── */
+.tier-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  border-radius: 1.25rem;
+  background: var(--clr-surface);
+  box-shadow: var(--nm-raised-sm);
+}
+.tier-row-title { font-size: var(--fs-md); font-weight: 800; color: var(--clr-on-surface); }
+.tier-row-meta  { font-size: var(--fs-base); color: var(--clr-on-surface-var); margin-top: 2px; }
+.tier-empty {
+  padding: 18px 16px;
+  border-radius: 1.25rem;
+  box-shadow: var(--nm-sunken-sm);
+  font-size: var(--fs-base); line-height: 1.6;
+  color: var(--clr-on-surface-var);
+}
+
+/* ── "已開通" pill on project cards and ledger page ───────── */
+.tier-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px 3px 5px;
+  border-radius: 9999px;
+  font-size: var(--fs-sm); font-weight: 800;
+  background: var(--clr-surface-low);
+  color: var(--clr-on-surface);
+  white-space: nowrap;
+}
+.tier-pill .material-symbols-outlined { font-size: 14px; font-variation-settings: 'FILL' 1; color: var(--clr-primary); }
+
+/* ── Compare sheet ───────────────────────────────────────── */
+.tier-compare-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--clr-outline-var);
+}
+.tier-compare-item:last-of-type { border-bottom: none; }
+.tier-compare-name  { font-size: var(--fs-lg); font-weight: 800; color: var(--clr-on-surface); }
+.tier-compare-price { font-size: var(--fs-md); font-weight: 800; color: var(--clr-primary-dim); font-variant-numeric: tabular-nums; }
+.tier-compare-desc  { font-size: var(--fs-base); color: var(--clr-on-surface-var); margin-top: 3px; line-height: 1.55; }
+.tier-compare-feature {
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--fs-md); color: var(--clr-on-surface);
+}
+.tier-compare-feature .material-symbols-outlined { font-size: 18px; color: var(--clr-primary); }
+.tier-soon {
+  font-size: 10px; font-weight: 800;
+  padding: 1px 6px; border-radius: 9999px;
+  background: var(--clr-surface-low); color: var(--clr-on-surface-var);
+}
+
+/* ── Preview-only toolbox ────────────────────────────────── */
+.tier-preview-box {
+  border: 2px dashed rgba(45, 51, 53, 0.22);
+  border-radius: 1.25rem;
+  padding: 16px;
+}
+.tier-preview-title { font-size: var(--fs-sm); font-weight: 800; color: var(--clr-on-surface-var); letter-spacing: 0.08em; }
+.tier-seg {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 5px; border-radius: 1rem;
+  box-shadow: var(--nm-sunken-sm);
+}
+.tier-seg button {
+  min-height: 44px;
+  border-radius: 0.75rem;
+  font-size: var(--fs-md); font-weight: 800;
+  color: var(--clr-on-surface-var);
+  transition: background var(--tr-normal), box-shadow var(--tr-normal), color var(--tr-normal);
+}
+.tier-seg button[aria-pressed="true"] {
+  background: var(--clr-surface); box-shadow: var(--nm-raised-sm); color: var(--clr-on-surface);
+}
+.tier-seg button:focus-visible,
+.tier-switch:focus-visible { outline: 2px solid var(--clr-primary); outline-offset: 2px; }
+
+.tier-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.tier-switch {
+  position: relative; flex-shrink: 0;
+  width: 46px; height: 28px; border-radius: 9999px;
+  background: var(--clr-surface-dim);
+  box-shadow: var(--nm-sunken-sm);
+  transition: background var(--tr-normal);
+}
+.tier-switch::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px; border-radius: 9999px;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform var(--tr-normal);
+}
+.tier-switch[aria-checked="true"] { background: var(--clr-primary); }
+.tier-switch[aria-checked="true"]::after { transform: translateX(18px); }

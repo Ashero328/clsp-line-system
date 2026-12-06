@@ -62,6 +62,8 @@
 
   <!-- Design System -->
   <link rel="stylesheet" href="css/style.css?v=20261101b" />
+  <!-- 會員等級視覺稿（假資料） -->
+  <link rel="stylesheet" href="css/tier_preview.css?v=20261206a" />
 </head>
 <body class="bg-surface antialiased">
 
@@ -75,10 +77,13 @@
     <!-- Header -->
     <header class="app-header flex items-center justify-between px-6 py-4 flex-shrink-0 z-10">
       <h1 class="app-header-title font-headline">ClearSplit</h1>
-      <div class="w-10 h-10 rounded-full nm-raised-sm overflow-hidden flex-shrink-0 flex items-center justify-center">
-        <img id="liff-user-avatar" alt="你" class="w-full h-full object-cover hidden" />
-        <span id="liff-avatar-fallback" class="material-symbols-outlined clr-muted" style="font-size:22px;">account_circle</span>
-      </div>
+      <button id="btn-open-me" type="button" class="tier-avatar" data-tier="free" aria-label="我的（免費版）">
+        <span class="tier-avatar-inner">
+          <img id="liff-user-avatar" alt="" class="w-full h-full object-cover hidden" />
+          <span id="liff-avatar-fallback" class="material-symbols-outlined clr-muted" style="font-size:24px;" aria-hidden="true">account_circle</span>
+        </span>
+        <span class="tier-avatar-badge" aria-hidden="true"><span class="material-symbols-outlined">workspace_premium</span></span>
+      </button>
     </header>
 
     <!-- Content -->
@@ -271,6 +276,9 @@
     </header>
 
     <div class="flex-1 overflow-y-auto no-scrollbar pb-28">
+
+      <!-- 會員等級視覺稿：帳本開通狀態 -->
+      <div id="detail-tier-strip" class="mx-6 mt-4 hidden"></div>
 
       <!-- Summary Banner -->
       <div class="mx-6 mt-5 banner-primary rounded-3xl p-6">
@@ -566,6 +574,9 @@
 
     <div class="flex-1 overflow-y-auto no-scrollbar px-6 pt-6 pb-32 flex flex-col gap-7">
 
+      <!-- 會員等級視覺稿：這本帳本的進階功能 -->
+      <div id="settings-tier-section"></div>
+
       <!-- 貨幣設定 -->
       <div>
         <h3 class="section-label font-label mb-4">貨幣設定</h3>
@@ -602,6 +613,84 @@
       <button id="btn-settings-save" class="nm-btn-primary w-full py-4 rounded-2xl font-headline">
         儲存設定
       </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: 我的（會員等級視覺稿，假資料）
+  ══════════════════════════════════════════ -->
+  <div id="screen-me" class="screen absolute inset-0 flex flex-col">
+    <header class="app-header flex items-center gap-3 px-6 py-4 flex-shrink-0 z-10">
+      <button id="btn-me-back" type="button" aria-label="回首頁"
+        class="nm-btn-secondary w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0">
+        <span class="material-symbols-outlined txt-2xl clr-surface">arrow_back</span>
+      </button>
+      <h2 class="app-header-page-title font-headline flex-1">我的</h2>
+    </header>
+
+    <div class="flex-1 overflow-y-auto no-scrollbar px-6 pt-6 pb-12 flex flex-col gap-7">
+      <!-- 個人資料 -->
+      <div class="flex items-center gap-4">
+        <div id="me-avatar" class="tier-avatar is-large" data-tier="free" role="img" aria-label="頭像（免費版）">
+          <span class="tier-avatar-inner">
+            <span class="material-symbols-outlined clr-muted" style="font-size:44px;" aria-hidden="true">account_circle</span>
+          </span>
+          <span class="tier-avatar-badge" aria-hidden="true"><span class="material-symbols-outlined">workspace_premium</span></span>
+        </div>
+        <div class="min-w-0">
+          <p class="tier-profile-name font-headline">小明</p>
+          <span id="me-tier-chip" class="tier-profile-chip font-label"></span>
+          <p id="me-tier-hint" class="tier-profile-hint font-body"></p>
+        </div>
+      </div>
+
+      <!-- 我的卡片 -->
+      <div>
+        <h3 class="section-label font-label mb-4">我的卡片</h3>
+        <div id="me-card-slot"></div>
+        <div id="me-benefits" class="tier-benefits mt-6"></div>
+        <button id="btn-me-compare" type="button"
+          class="nm-btn-secondary w-full mt-6 py-4 rounded-2xl font-headline clr-surface flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined txt-xl" aria-hidden="true">style</span>
+          看看各卡差在哪
+        </button>
+      </div>
+
+      <!-- 我的一般卡 -->
+      <div>
+        <h3 class="section-label font-label mb-1">我的一般卡</h3>
+        <p class="txt-sm clr-muted font-label mb-4">一張卡開通一本帳本，全團都能用</p>
+        <div id="me-basic-list" class="flex flex-col gap-3"></div>
+      </div>
+
+      <!-- 預覽工具（正式版不會出現） -->
+      <div class="tier-preview-box">
+        <p class="tier-preview-title font-label">視覺稿預覽工具・正式版不會出現</p>
+        <p class="txt-sm clr-muted font-label mt-1 mb-4">切換看看各等級的樣子。資料都是假的，不會付款，也不會寫進雲端。</p>
+        <p class="form-label font-label mb-2">我的等級</p>
+        <div id="me-preview-tier" class="tier-seg" role="group" aria-label="預覽等級">
+          <button type="button" data-tier="free">免費</button>
+          <button type="button" data-tier="gold">金卡</button>
+          <button type="button" data-tier="black">黑卡</button>
+        </div>
+        <p class="form-label font-label mt-5 mb-2">用一般卡開通的帳本</p>
+        <div id="me-preview-ledgers" class="flex flex-col gap-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modal: 各卡比較（視覺稿） ── -->
+  <div id="modal-tier-compare" class="hidden absolute inset-0 z-50 flex items-end modal-overlay">
+    <div class="w-full rounded-t-3xl px-6 pt-5 pb-10 flex flex-col gap-3 modal-sheet" role="dialog" aria-modal="true" aria-labelledby="tier-compare-title" style="max-height:88%;overflow-y:auto;">
+      <div class="modal-handle"></div>
+      <div class="flex items-center justify-between">
+        <h3 id="tier-compare-title" class="font-headline font-bold txt-xl clr-surface">各卡差在哪</h3>
+        <button id="btn-tier-compare-close" type="button" aria-label="關閉"
+          class="nm-btn-secondary w-10 h-10 rounded-xl flex items-center justify-center">
+          <span class="material-symbols-outlined txt-xl clr-muted">close</span>
+        </button>
+      </div>
+      <div id="tier-compare-body"></div>
     </div>
   </div>
 
@@ -776,6 +865,8 @@
 <script src="js/firebase_service.js?v=20261205a"></script>
 <!-- UI Layer -->
 <script src="js/script.js?v=20261205a"></script>
+<!-- 會員等級視覺稿（假資料） -->
+<script src="js/tier_preview.js?v=20261206a"></script>
 
 <!-- ── Calculator Keyboard (replaces native keyboard) ──────── -->
 <div id="modal-calc" class="hidden fixed" style="left:0;right:0;bottom:0;z-index:300;">
