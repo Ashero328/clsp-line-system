@@ -342,18 +342,29 @@ function tierDecorateHome() {
   tierApplyAvatar(document.getElementById('btn-open-me'), state.tier);
   document.querySelectorAll('#home-project-list .project-card').forEach(card => {
     const u = tierLedgerUnlock(card.dataset.pid, state);
-    const badge = card.querySelector('.project-card-badge');
-    if (!u || !badge) return;
-    badge.insertAdjacentHTML('afterend',
-      `<span class="tier-pill font-label" style="margin-top:8px;align-self:flex-start;">${tierMini(u.by, true)}已開通</span>`);
+    const title = card.querySelector('.project-card-title');
+    if (!tierShowLedgerTag(u) || !title) return;
+    // Title on the left, a small silver tag on the right of its first line
+    const row = document.createElement('div');
+    row.className = 'flex items-start justify-between gap-3';
+    title.replaceWith(row);
+    title.classList.add('min-w-0');
+    row.append(title);
+    row.insertAdjacentHTML('beforeend', `<span class="tier-tag font-label" data-tier="silver">已開通</span>`);
   });
+}
+
+// Your own gold or black card unlocks every ledger you join, so tagging each
+// one adds nothing. Only a ledger unlocked by its own 一般卡 gets a tag.
+function tierShowLedgerTag(u) {
+  return !!u && u.by === 'silver';
 }
 
 function tierDecorateDetail(pid) {
   const strip = document.getElementById('detail-tier-strip');
   if (!strip) return;
   const u = tierLedgerUnlock(pid);
-  if (!u) { strip.classList.add('hidden'); strip.innerHTML = ''; return; }
+  if (!tierShowLedgerTag(u)) { strip.classList.add('hidden'); strip.innerHTML = ''; return; }
   strip.innerHTML = `<span class="tier-pill font-label">${tierMini(u.by, true)}已開通進階功能・${TIER_META[u.by].label}</span>`;
   strip.classList.remove('hidden');
 }

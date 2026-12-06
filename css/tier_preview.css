@@ -281,6 +281,21 @@
 }
 .tier-pill .material-symbols-outlined { font-size: 14px; font-variation-settings: 'FILL' 1; color: var(--clr-primary); }
 
+/* ── Silver "已開通" tag beside a ledger title (一般卡 only) ── */
+.tier-tag {
+  flex-shrink: 0;
+  margin-top: 6px;               /* sits on the title's first line */
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--metal);
+  color: var(--ink);
+  font-size: var(--fs-sm); font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px -1px rgba(20, 20, 24, 0.30), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
 /* ── Compare sheet ───────────────────────────────────────── */
 .tier-compare-item {
   display: flex; gap: 14px; align-items: flex-start;
