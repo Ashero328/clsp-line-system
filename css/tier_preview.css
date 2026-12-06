@@ -136,12 +136,29 @@
   transform: translateX(-70%);
   pointer-events: none;
 }
-.tier-card.is-shining::after { animation: tier-sheen 1.4s cubic-bezier(.2, .7, .2, 1) 0.15s 1 forwards; }
+/* Sweep starts while the card is still settling, so the light seems to catch it */
+.tier-card.is-shining::after { animation: tier-sheen 1.4s cubic-bezier(.2, .7, .2, 1) 0.5s 1 forwards; }
 .tier-card[data-tier="black"]::after { background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.18) 48%, transparent 56%); }
 .tier-card[data-tier="free"]::after { display: none; }
 @keyframes tier-sheen { to { transform: translateX(70%); } }
+
+/* Entering 我的: the card swings in with a slight left-right 3D turn */
+.tier-card-stage { perspective: 900px; }
+.tier-card.is-entering {
+  transform-origin: 50% 50%;
+  animation: tier-card-flip 1.2s ease-in-out both;
+}
+/* Each swing eases on its own, so the turn reads as one soft pendulum */
+@keyframes tier-card-flip {
+  0%   { transform: rotateY(-34deg) rotateX(8deg) scale(0.92); opacity: 0; animation-timing-function: cubic-bezier(.3, .55, .45, 1); }
+  20%  { opacity: 1; }
+  52%  { transform: rotateY(10deg) rotateX(-2deg) scale(1.01); animation-timing-function: ease-in-out; }
+  78%  { transform: rotateY(-3deg) rotateX(0deg) scale(1); animation-timing-function: ease-out; }
+  100% { transform: none; opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tier-card.is-shining::after { animation: none; }
+  .tier-card.is-entering { animation: none; }
 }
 
 .tier-card-top    { display: flex; justify-content: space-between; align-items: flex-start; }
@@ -213,16 +230,23 @@
 
 /* ── Mini card swatch (lists, pills, compare sheet) ──────── */
 .tier-mini {
-  display: inline-block;
+  display: inline-flex; align-items: center; justify-content: center;
   flex-shrink: 0;
   width: 44px;
   aspect-ratio: 1.586;
   border-radius: 6px;
   background: var(--metal);
   box-shadow: 0 3px 6px -2px rgba(20, 20, 24, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  color: var(--ink);
+  font-size: 10px; font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);   /* stamped, like the big card */
 }
+.tier-mini[data-tier="black"] { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
 .tier-mini.is-xs { width: 20px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
-.tier-mini[data-tier="free"] { box-shadow: var(--nm-raised-sm); }
+.tier-mini[data-tier="free"] { box-shadow: var(--nm-raised-sm); color: var(--clr-primary); text-shadow: none; }
 
 /* ── Profile block on 我的 page ──────────────────────────── */
 .tier-profile-name  { font-size: var(--fs-2xl); font-weight: 800; color: var(--clr-on-surface); }

@@ -11,10 +11,10 @@ const TIER_HOLDER_NAME = '小明';           // sample name until sign-in exists
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const TIER_META = {
-  free:   { label: '免費版', member: '免費版',   en: 'FREE',   icon: 'receipt_long' },
-  silver: { label: '一般卡', member: '一般卡',   en: 'SILVER', icon: 'confirmation_number' },
-  gold:   { label: '金卡',   member: '金卡會員', en: 'GOLD',   icon: 'workspace_premium' },
-  black:  { label: '黑卡',   member: '黑卡會員', en: 'BLACK',  icon: 'diamond' },
+  free:   { label: '免費版', member: '免費版',   en: 'FREE',   short: 'FREE', icon: 'receipt_long' },
+  silver: { label: '一般卡', member: '一般卡',   en: 'SILVER', short: 'LV.N', icon: 'confirmation_number' },
+  gold:   { label: '金卡',   member: '金卡會員', en: 'GOLD',   short: 'LV.G', icon: 'workspace_premium' },
+  black:  { label: '黑卡',   member: '黑卡會員', en: 'BLACK',  short: 'LV.B', icon: 'diamond' },
 };
 
 // ── Preview state ───────────────────────────────────────────
@@ -49,8 +49,11 @@ function tierLedgerUnlock(pid, state = tierLoad()) {
 }
 
 // ── Pieces ──────────────────────────────────────────────────
+// Mini card. The regular size carries its short code (FREE / LV.N / LV.G / LV.B);
+// the xs swatch beside chip text is too small for letters.
 function tierMini(tier, xs) {
-  return `<span class="tier-mini${xs ? ' is-xs' : ''}" data-tier="${tier}" aria-hidden="true"></span>`;
+  const code = xs ? '' : TIER_META[tier].short;
+  return `<span class="tier-mini${xs ? ' is-xs' : ''}" data-tier="${tier}" aria-hidden="true">${code}</span>`;
 }
 
 // Emblems are drawn as SVG so a light band can sweep across the shape itself.
@@ -158,7 +161,7 @@ function tierCardHTML(tier) {
     endValue = '永久免費';
   }
   return `
-    <div class="tier-card is-shining" data-tier="${tier}" role="img"
+    <div class="tier-card is-shining is-entering" data-tier="${tier}" role="img"
          aria-label="${m.label}，持卡人${TIER_HOLDER_NAME}，${endLabel}${endValue}">
       <div class="tier-card-top">
         <div>
